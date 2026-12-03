@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Activity Review · Building Your AI Toolkit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Condensed:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, clinical, collegial — a working review sheet for course directors.
+   IDEA: a preference card / sign-off sheet passed around the OR team.
+   PICTURE: the form itself; each activity is a card with a 1-2-3 rating strip.
+   COLOUR and TYPE: scrub ceil blue header band on white; teal/amber/rose for 3/2/1. IBM Plex.
+   LAYOUT: one calm column, sticky progress bar with section links and submit. */
+:root{color-scheme:light dark;
+ --bg:light-dark(#ffffff,#0e1820);--panel:light-dark(#f4f8fb,#15232e);--ink:light-dark(#13222d,#e4edf3);
+ --mute:light-dark(#526370,#9db0bd);--line:light-dark(#d3dfe8,#2a3d4b);
+ --ceil:light-dark(#2c5f86,#79acd3);--band:light-dark(#2c5f86,#16334a);--soft:light-dark(#e2edf5,#1a3245);
+ --r1:light-dark(#b23446,#f2909b);--r2:light-dark(#9a6100,#efc062);--r3:light-dark(#17746a,#6fd4c3);
+ --r1s:light-dark(#fbe9ec,#3a1c22);--r2s:light-dark(#fbf1dc,#3a2e14);--r3s:light-dark(#e0f3ef,#123630)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.12;text-wrap:balance;margin:0}
+input,select,textarea,button{font:inherit;font-size:16px;color:inherit}
+:focus-visible{outline:3px solid var(--ceil);outline-offset:2px}
+html{scroll-padding-top:84px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--band);color:#fff;padding:clamp(28px,5vw,56px) max(5vw,16px) clamp(24px,4vw,40px)}
+.top .in{max-width:880px;margin:0 auto}
+.top .kick{font:600 15px/1.3 "IBM Plex Sans Condensed",sans-serif;opacity:.85;margin:0 0 10px}
+.top h1{font-size:clamp(30px,5vw,46px);font-weight:700}
+.top p{max-width:66ch;margin:14px 0 0;opacity:.94}
+.key{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;padding:0;list-style:none}
+.key li{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:10px;padding:8px 14px 8px 8px;font-size:15px}
+.key b{display:grid;place-items:center;width:30px;height:30px;border-radius:7px;background:#fff;font-size:16px}
+.key li:nth-child(1) b{color:#b23446}.key li:nth-child(2) b{color:#9a6100}.key li:nth-child(3) b{color:#17746a}
+</style>
+<header class="top"><div class="in">
+ <p class="kick">Building Your AI Toolkit · April 7, 2027 · FIVE Labs, Las Vegas</p>
+ <h1>Activity review and ownership sign-up</h1>
+ <p>Rate each proposed activity, explain why it should stay or go, and suggest improvements, optional expansions for faster participants, or a replacement from the activity bank (or something new). Course directors can sign up to own and develop an activity. Faculty, and committee leadership if they wish, can volunteer to help.</p>
+ <ul class="key" aria-label="Rating scale">
+  <li><b>1</b>May remove this activity</li>
+  <li><b>2</b>Include if time allows</li>
+  <li><b>3</b>Definitely include</li>
+ </ul>
+</div></header>
+
+<style>
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar .in{max-width:880px;margin:0 auto;padding:10px max(5vw,16px);display:flex;align-items:center;gap:14px}
+.nav{display:flex;gap:6px;overflow-x:auto;flex:1;scrollbar-width:thin}
+.nav a{flex:none;color:var(--ceil);text-decoration:none;font:500 14px/1 "IBM Plex Sans Condensed",sans-serif;padding:9px 11px;border-radius:8px;white-space:nowrap}
+.nav a:hover{background:var(--soft)}
+.prog{flex:none;font-size:14px;color:var(--mute);white-space:nowrap;font-variant-numeric:tabular-nums}
+.prog b{color:var(--ink)}
+.meter{height:3px;background:var(--line)}.meter i{display:block;height:100%;width:0;background:var(--r3);transition:width .3s}
+@media(max-width:600px){.prog{display:none}}
+</style>
+<div class="bar"><div class="in">
+ <nav class="nav" aria-label="Sections">
+  <a href="#you">You</a><a href="#g-ap">Applied schedule</a><a href="#g-bu">Builders schedule</a>
+  <a href="#g-abank">Applied bank</a><a href="#g-joint">Joint</a><a href="#g-bbank">Builders bank</a>
+  <a href="#new">New ideas</a><a href="#send">Submit</a>
+ </nav>
+ <span class="prog" id="prog"><b>0</b> of 34 rated</span>
+</div><div class="meter"><i id="meterFill"></i></div></div>
+
+<style>
+main{max-width:880px;margin:0 auto;padding:8px max(5vw,16px) 80px}
+section.grp{padding-top:36px}
+.grp>h2{font-size:clamp(24px,3.4vw,32px);font-weight:700}
+.grp>.note{color:var(--mute);margin:6px 0 0;max-width:66ch}
+.sub{font:600 15px/1.3 "IBM Plex Sans Condensed",sans-serif;color:var(--ceil);margin:26px 0 0;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,3vw,24px);margin-top:16px}
+.f{display:block;margin-top:14px}
+.f>span{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
+.f>span small{font-weight:400;color:var(--mute)}
+input[type=text],input[type=email],select,textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:10px 12px;min-height:44px}
+textarea{min-height:76px;resize:vertical;line-height:1.45}
+.row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:0 16px}
+.choices{display:grid;gap:8px;margin-top:8px}
+.choice{display:flex;gap:12px;align-items:flex-start;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer}
+.choice input{width:20px;height:20px;margin:2px 0 0;flex:none;accent-color:var(--ceil)}
+.choice:has(input:checked){border-color:var(--ceil);background:var(--soft)}
+.choice small{display:block;color:var(--mute);font-size:14px}
+.req{color:var(--r1)}
+</style>
+<main>
+<form id="form" novalidate>
+<input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+
+<section class="grp" id="you">
+ <h2>About you</h2>
+ <p class="note">Your answers save in this browser as you go, so you can close the page and come back before submitting.</p>
+ <div class="box">
+  <div class="row2">
+   <label class="f"><span>Name <b class="req">*</b></span><input type="text" name="name" id="name" required autocomplete="name"></label>
+   <label class="f"><span>Email <b class="req">*</b></span><input type="email" name="email" id="email" required autocomplete="email"></label>
+  </div>
+  <label class="f"><span>Role on the course</span>
+   <select name="role" id="role">
+    <option value="">Select…</option><option>Course director</option><option>Course faculty</option>
+    <option>Committee leadership</option><option>Other</option>
+   </select></label>
+ </div>
+ <div class="box">
+  <span class="f" style="margin-top:0"><span>How much choice should participants have within a track? <small>(optional)</small></span></span>
+  <div class="choices" role="radiogroup" aria-label="Schedule format">
+   <label class="choice"><input type="radio" name="format" value="Shared tasks"><span><b>Shared tasks</b><small>Everyone in a track tackles the same morning and afternoon problems; faculty coach one workflow at a time.</small></span></label>
+   <label class="choice"><input type="radio" name="format" value="Tasks by interest"><span><b>Tasks by interest</b><small>Individuals or small groups choose a task each half-day; each station needs a coach and tested materials.</small></span></label>
+   <label class="choice"><input type="radio" name="format" value="Middle option"><span><b>Middle option</b><small>One core task per track in the morning, then a choice after lunch.</small></span></label>
+   <label class="choice"><input type="radio" name="format" value="No preference"><span><b>No preference</b></span></label>
+  </div>
+  <label class="f"><span>Why? <small>(optional)</small></span><textarea name="format_comment" rows="2"></textarea></label>
+ </div>
+</section>
+
+<div id="groups"></div>
+
+<style>
+.act{background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--line);border-radius:14px;padding:clamp(16px,3vw,22px);margin-top:14px;transition:border-color .2s}
+.act[data-r="1"]{border-left-color:var(--r1)}.act[data-r="2"]{border-left-color:var(--r2)}.act[data-r="3"]{border-left-color:var(--r3)}
+.act .hd{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font:600 14px/1.3 "IBM Plex Sans Condensed",sans-serif;color:var(--mute)}
+.act .ref{color:var(--ceil)}
+.tag{border:1px solid var(--line);border-radius:999px;padding:3px 9px;font-weight:500;white-space:nowrap}
+.tag.s{background:var(--soft);border-color:transparent;color:var(--ceil)}
+.act h3{font-size:clamp(19px,2.4vw,22px);font-weight:600;margin-top:8px}
+.act .meta{font-size:14px;color:var(--mute);margin:4px 0 0}
+.act .desc{margin:10px 0 0;max-width:72ch}
+.rate{border:0;padding:0;margin:16px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.rate legend{font-weight:600;font-size:15px;margin-bottom:6px;padding:0}
+.rate label{display:flex;align-items:center;gap:10px;min-height:52px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);cursor:pointer;font-size:14px;line-height:1.25}
+.rate input{position:absolute;opacity:0;pointer-events:none}
+.rate b{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:7px;font-size:16px;border:1.5px solid currentColor}
+.rate label:nth-of-type(1) b{color:var(--r1)}.rate label:nth-of-type(2) b{color:var(--r2)}.rate label:nth-of-type(3) b{color:var(--r3)}
+.rate label:has(input:focus-visible){outline:3px solid var(--ceil);outline-offset:2px}
+.rate label:nth-of-type(1):has(input:checked){background:var(--r1s);border-color:var(--r1)}
+.rate label:nth-of-type(2):has(input:checked){background:var(--r2s);border-color:var(--r2)}
+.rate label:nth-of-type(3):has(input:checked){background:var(--r3s);border-color:var(--r3)}
+.rate label:has(input:checked) b{background:currentColor}.rate label:has(input:checked) b span{color:var(--bg)}
+details.more{margin-top:14px;border-top:1px dashed var(--line);padding-top:10px}
+details.more summary{cursor:pointer;color:var(--ceil);font-weight:500;min-height:44px;display:flex;align-items:center;list-style:none}
+details.more summary::before{content:"+";display:inline-grid;place-items:center;width:22px;height:22px;margin-right:8px;border:1.5px solid currentColor;border-radius:6px;font-weight:600}
+details.more[open] summary::before{content:"–"}
+details.more summary .dot{margin-left:8px;width:8px;height:8px;border-radius:50%;background:var(--r2);display:none}
+details.more.has summary .dot{display:inline-block}
+.hint{font-size:13px;color:var(--mute);margin:6px 0 0}
+@media(max-width:600px){.rate{grid-template-columns:1fr}.rate label{min-height:46px}}
+</style>
+
+<section class="grp" id="new">
+ <h2>Propose a new activity</h2>
+ <p class="note">An idea that isn't on the list yet: a replacement, an elective, or an optional expansion for participants who finish early or want to keep going after the course.</p>
+ <div id="newList"></div>
+ <button type="button" class="ghost" id="addNew">+ Add a new activity idea</button>
+</section>
+
+<section class="grp" id="send">
+ <h2>Anything else, then submit</h2>
+ <div class="box">
+  <label class="f" style="margin-top:0"><span>Cross-cutting comments <small>(timing, faculty coverage, prework, materials, anything that spans activities)</small></span><textarea name="overall" rows="4"></textarea></label>
+ </div>
+ <style>
+ .actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:18px}
+ .btn{min-height:48px;padding:0 24px;border-radius:10px;border:0;background:var(--ceil);color:var(--bg);font-weight:600;cursor:pointer}
+ .btn[disabled]{opacity:.6;cursor:wait}
+ .ghost{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ceil);font-weight:500;cursor:pointer;margin-top:14px}
+ .status{margin-top:14px;padding:12px 14px;border-radius:10px;display:none}
+ .status.show{display:block}.status.err{background:var(--r1s);color:var(--r1)}.status.warn{background:var(--r2s);color:var(--r2)}
+ .summary{color:var(--mute);font-size:15px}
+ .done{display:none;text-align:left}.done.show{display:block}
+ .done h2{font-size:clamp(26px,4vw,36px);margin-top:40px}
+ </style>
+ <p class="summary" id="sumLine"></p>
+ <div class="actions">
+  <button type="submit" class="btn" id="submitBtn">Submit review</button>
+  <button type="button" class="ghost" id="clearBtn" style="margin-top:0">Clear form</button>
+ </div>
+ <div class="status" id="status" role="status" aria-live="polite"></div>
+</section>
+</form>
+
+<div class="done" id="done">
+ <h2>Thank you, your review is in.</h2>
+ <p id="doneLine"></p>
+ <button type="button" class="ghost" id="againBtn">Start another response</button>
+</div>
+</main>
+
+<script>
+{
+const ENDPOINT = "https://formspree.io/f/mgaywygk";
+const STORE = "aitoolkit-activity-review-v1";
+
+const GROUPS = [
+ {key:"ap", title:"Applied AI track · proposed schedule", note:"The hands-on blocks currently planned for the Applied AI track, including the optional add-on for early finishers."},
+ {key:"bu", title:"AI for Builders track · proposed schedule", note:"The hands-on blocks currently planned for the Builders track, including the optional add-ons."},
+ {key:"abank", title:"Applied AI activity bank", note:"Alternates, electives and supporting activities. Rate them as candidates, and pick from here when suggesting a replacement."},
+ {key:"joint", title:"Joint session options", note:"Candidates for the combined session where both tracks come together."},
+ {key:"bbank", title:"AI for Builders activity bank", note:"Alternates, reserves, extensions and take-home exercises for the Builders track."}
+];
+
+const ACTS = [
+ {id:"AP1",g:"ap",ref:"AP-1",time:"10:20–11:35",tag:"Scheduled",title:"Write a prompt worth keeping",meta:"75 min · 10 demonstration · 50 practice · 15 review",
+  d:"Start with “Help me prepare for this hernia consult,” using the same mock referral letter, imaging report and prior operative note for everyone. Compare first attempts, then rewrite the prompt to request the reason for referral, relevant prior repairs, records still needed, and a source beside each finding. Run it again and check what changed."},
+ {id:"AP1A",g:"ap",ref:"AP-1+",time:"Add-on to 10:20",tag:"Optional add-on",title:"Try the prompt on a second patient",meta:"Early finishers",
+  d:"Use a second referral with conflicting reports and a missing operative note. Run the saved prompt, check the brief against the packet, then trade briefs and see whether a colleague spots both issues."},
+ {id:"AP2",g:"ap",ref:"AP-2",time:"11:45–12:30",tag:"Scheduled",title:"Work through the postoperative inbox",meta:"45 min · 5 demonstration · 30 paired practice · 10 peer review",
+  d:"Each pair gets a discharge handout and three mock portal messages: two are answered in the handout, one asks for an individual exception. Draft plain-language replies with AI, exchange with another pair, check each instruction against the exact passage, flag the exception for the care team, and revise. Save the checked replies and a reusable prompt."},
+ {id:"AP3",g:"ap",ref:"AP-3",time:"1:15–2:30 · Lab 30",tag:"Scheduled",title:"What changed in our practice?",meta:"75 min · first report 30 · small-group review 15 · second report 30",
+  d:"Everyone gets the same messy Excel workbook with six months of fictional referral and billing data and a deliberately broad brief: a one-page PDF for two minutes at the practice meeting. Produce a first report with a figure, finding and follow-up, checking the headline number against the spreadsheet. In small groups, show figures before prompts and trace disagreements to a date field, provider name or counting rule. Then write a new prompt together, rerun it, and compare both reports side by side."},
+ {id:"BU1",g:"bu",ref:"BU-1",time:"10:20–11:35",tag:"Scheduled",title:"What should we open for the next hernia repair?",meta:"75 min · 10 demonstration · 50 practice · 15 review",
+  d:"Teams get a hernia preference card, ten fictional case logs, unit prices and a scrub nurse’s setup notes. In a starter app, use AI to match item names and propose what to open, hold unopened in the room, or leave in core. Show each proposed change beside its evidence, let the user override it, and save the approved card. Use spreadsheet formulas for costs."},
+ {id:"BU2",g:"bu",ref:"BU-2",time:"11:45–12:30",tag:"Scheduled",title:"Run the room with someone else’s card",meta:"45 min · 5 instructions · 30 paired practice · 10 peer review",
+  d:"Swap cards. One partner runs setup while the other reveals what was needed in three unseen cases, one request at a time. Replay the original and revised cards against the same requests and compare dollars opened but unused, trips to core, and whether the rescue item was immediately available. Override one weak recommendation, explain why, and replay the case."},
+ {id:"BU2A",g:"bu",ref:"BU-2+",time:"Add-on to morning",tag:"Optional add-on",title:"Preference-card add-ons",meta:"Early finishers · choose as time allows",
+  d:"Introduce an item alias, remove a usage entry, or add a surgeon-specific exception. Predict the effect, rerun the tool, and check whether a previously correct recommendation changed."},
+ {id:"BU3",g:"bu",ref:"BU-3",time:"1:15–2:30 · Lab 11",tag:"Scheduled · AWS pending",title:"Tune a bleeding alert with AWS",meta:"75 min · baseline 30 · change one setting and test 45",
+  d:"In a prepared video notebook, run the starter detector on clips with and without bleeding and compare its timestamps with faculty-labeled onset. Then choose an alert threshold on practice clips, run baseline and revised settings on the same unseen clips, and record misses, false alerts and time to detection. Save the settings, results table and a clip where the choice mattered for the mixed teams at 2:45."},
+
+ {id:"07",g:"abank",sub:"Clinical and teaching electives",ref:"#07",time:"Either track · 30–45 min",tag:"Alternate",title:"Prepare a prior-authorization request",
+  d:"Match a supplied policy to a mock surgical case. Return an evidence table, missing information and a draft request. Score the links to the policy and the case."},
+ {id:"08",g:"abank",sub:"Clinical and teaching electives",ref:"#08",time:"Applied · 30–45 min",tag:"Alternate",title:"Verify a research or teaching answer",
+  d:"Give teams two papers with different populations. Produce a one-slide teaching summary, trace each claim to a passage, and correct one unsupported inference."},
+ {id:"09",g:"abank",sub:"Clinical and teaching electives",ref:"#09",time:"Applied · 30–45 min",tag:"Alternate",title:"Audit an ambient clinic note",
+  d:"Compare a mock preop conversation and generated note. Mark statements attributed to the wrong speaker and missing context. Take home an audit sheet."},
+ {id:"20",g:"abank",sub:"Clinical and teaching electives",ref:"#20",time:"Either track · 45–60 min",tag:"Alternate",title:"Test a patient education voice assistant",
+  d:"Ground responses in a supplied handout. Test two covered questions and two outside its scope. Score source fidelity and referral to a human. Provide a text fallback if microphones fail."},
+ {id:"03",g:"abank",sub:"Core practice and faculty preparation",ref:"#03",time:"Either track · 25–45 min",tag:"Core practice",title:"Prompt and context challenge",
+  d:"Run a vague prompt and a version with source material and output criteria. Repeat on a second case without coaching. Save both outputs and annotate the consequential difference."},
+ {id:"06",g:"abank",sub:"Core practice and faculty preparation",ref:"#06",time:"Applied AI",tag:"Used in morning lab",title:"Prepare for a general surgery referral",
+  d:"Extract the timeline from a synthetic referral packet. Link every dated finding to a source and flag one unresolved discrepancy. Compare against a faculty abstract."},
+ {id:"30",g:"abank",sub:"Core practice and faculty preparation",ref:"#30",time:"Faculty use only",tag:"Faculty preparation",title:"Practice report dataset and answer key",
+  d:"Create linked referral and billing tabs (received date, referral ID, provider, visit status, service date, claim-line ID). Seed a steady referrer who goes silent in months five and six, and a second whose apparent decline disappears when two name variants are combined. Include multiple billing lines per visit. Give faculty verified monthly counts to reveal after the report exchange."},
+ {id:"28",g:"abank",sub:"Video review and program evaluation",ref:"#28",time:"Applied AI · 60–75 min",tag:"Video elective",title:"Find the moment you would show a trainee",
+  d:"Give pairs an unedited teaching clip and a question: “Where did the exposure improve, and what changed?” Use a video search tool or timestamped model suggestions to find the moment and cut a 20-second teaching clip. A second pair watches it and decides whether the explanation holds up."},
+ {id:"04",g:"abank",sub:"Video review and program evaluation",ref:"#04",time:"Applied AI · 45–75 min",tag:"Video elective",title:"Which video tool would you use again?",
+  d:"Give both tools the same teaching question on a fresh clip. Verify the timestamps yourself. Record time to find a usable segment, corrections needed, and which result you would show a trainee. Use saved results if live access differs."},
+ {id:"25",g:"abank",sub:"Video review and program evaluation",ref:"#25",time:"Applied · 25–35 min",tag:"Alternate",title:"Produce a video coaching note",
+  d:"Two reviewers score one observable action in a teaching clip. Compare a model-generated coaching note with their observations. Keep only feedback supported by a timestamp."},
+ {id:"27",g:"abank",sub:"Video review and program evaluation",ref:"#27",time:"Applied · 30–45 min",tag:"Alternate or part of #04",title:"Evaluate an institutional adoption proposal",
+  d:"Choose a candidate workflow, identify whose work changes, and draft a small pilot with a baseline, accountable reviewer, success measure and stop rule. Exchange plans for critique."},
+
+ {id:"13",g:"joint",ref:"#13",time:"Joint · 35–45 min",tag:"Capstone fallback",title:"Identify phases and audit video bookmarks",
+  d:"Mark phases on stills, then view clips and revise ambiguous labels. Builders compare stored predictions with faculty timestamps. Deliver a corrected timeline and one example where context changed the label."},
+ {id:"12",g:"joint",ref:"#12",time:"Joint extension · 15–20 min",tag:"Reserve",title:"Grade bleeding severity",
+  d:"Two surgeons grade the same clips independently on a three-level scale. Inspect disagreement before scoring a model. Use only if the model outputs grades and faculty can agree on reference labels."},
+ {id:"26",g:"joint",ref:"#26",time:"Joint · 15–30 min",tag:"Debrief option",title:"Bring-your-problem pitch and Toolkit exchange",
+  d:"Each team shares a two-minute use case, a reusable artifact and one failure. Vote for what another surgeon could reproduce. Invite opt-in, attributed contributions to the SAGES AI Toolkit."},
+
+ {id:"21",g:"bbank",sub:"Build and test a tool",ref:"#21",time:"Builders · 45–60 min",tag:"Strong independent alternate",title:"Run a mock scheduling agent",
+  d:"Give an agent a fictional clinic list and scheduling rules. Insert a conflict and a cancellation. Review the proposed changes and compare the final mock schedule with an answer key."},
+ {id:"24",g:"bbank",sub:"Build and test a tool",ref:"#24",time:"Builders · 60–75 min",tag:"Alternate",title:"Build a small tool from a local problem",
+  d:"Each team defines one input, output and acceptance test. Use a starter app to produce a prototype, connect one supplied data file, and test a second example. Scope the problem before coding."},
+ {id:"19",g:"bbank",sub:"Build and test a tool",ref:"#19",time:"Builders · 45–60 min",tag:"Alternate",title:"Build a postoperative recovery tracker",
+  d:"Convert synthetic daily entries into a timeline. Introduce a missing day and a duplicate record, then verify how the prototype displays each. Save the app and test data."},
+ {id:"17",g:"bbank",sub:"Build and test a tool",ref:"#17",time:"Builders · 30–45 min",tag:"Warm-up or prework",title:"Build a surgical practice website",
+  d:"Generate a simple practice site, change a requirement, and have a partner test the result. Easy to finish, though less surgical judgment is required."},
+ {id:"29",g:"bbank",sub:"Scheduled lab and optional extensions",ref:"#29",time:"AI for Builders · 60–75 min",tag:"Proposed morning lab",title:"Build and test a hernia preference-card tool",
+  d:"Faculty prep: supply a starter app, baseline card, ten sample cases, unit prices, setup notes and three separate test cases. Seed an expensive disposable often opened and unused, an item repeatedly fetched from core, and a seldom-used rescue item that must stay in the room. Score both cards using the same scripted requests and opening rules."},
+ {id:"05",g:"bbank",sub:"Scheduled lab and optional extensions",ref:"#05",time:"Builders · early finishers",tag:"Optional add-on",title:"Build a regression test set",
+  d:"Test the preference-card tool on an item with two names, an incomplete supply log and a surgeon-requested exception. Revise one rule and rerun all three. Keep the test cases with the card so another team can check its edits."},
+ {id:"11",g:"bbank",sub:"Video, model development and take-home exercises",ref:"#11",time:"Builders · 75 min + 45 min joint review",tag:"AWS pending",title:"Tune a bleeding alert",
+  d:"Proposed AWS role: prepare the notebook and coach participants; SAGES faculty select clips and reference labels. Builders compare two alert settings, then mixed teams review the saved results and discuss which alerts would have helped."},
+ {id:"10",g:"bbank",sub:"Video, model development and take-home exercises",ref:"#10",time:"Builders · 45–60 min",tag:"Alternate",title:"Label surgical anatomy and instruments",
+  d:"Label a needle driver, suture packet and sponge in staged tray photos. Compare the model’s labels with the items actually present. Repeat after changing the lighting or partially covering an item."},
+ {id:"22",g:"bbank",sub:"Video, model development and take-home exercises",ref:"#22",time:"Advanced Builders · 60–75 min",tag:"Reserve",title:"Fine-tune a complication-risk model",
+  d:"Run a prepared notebook on synthetic notes. Compare baseline and tuned results on held-out examples, then alter one input. Requires compute, a reproducible notebook and a faculty coach."},
+ {id:"23",g:"bbank",sub:"Video, model development and take-home exercises",ref:"#23",time:"Advanced Builders · 45–60 min",tag:"Reserve",title:"Map an edge-to-cloud video workflow",
+  d:"Trace a teaching clip through capture, masking, storage and inference. Inspect a deliberately missed identifier and propose a correction. Physical edge deployment needs its own rehearsal."},
+ {id:"14",g:"bbank",sub:"Video, model development and take-home exercises",ref:"#14",time:"Take-home · 30–45 min",tag:"Worked example",title:"Identify visible sponges or count them",
+  d:"Use a notebook and labeled clips to find visible sponges. As an extension, track the same sponge across frames and document double counting. Supply the model, example output and rerun instructions."},
+ {id:"15",g:"bbank",sub:"Video, model development and take-home exercises",ref:"#15",time:"Take-home · 30–45 min",tag:"Independent challenge",title:"Identify a visible suture needle",
+  d:"Change the target, choose a suitable model, and score hits and false detections on new clips. Describe one failure caused by occlusion or reflection. Faculty prepare an answer key."}
+];
+
+const RLAB = {"1":"1 – May remove","2":"2 – Include if time allows","3":"3 – Definitely include"};
+const INV = ["Owner / lead developer","Co-developer","Volunteer to assist"];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $ = s => document.querySelector(s);
+const form = $("#form");
+
+const bankOpts = ACTS.filter(a => a.ref.startsWith("#"));
+function repSelect(a){
+ return `<option value="">No replacement</option>` +
+  bankOpts.filter(b => b.id !== a.id).map(b => `<option value="${esc(b.ref+" "+b.title)}">${esc(b.ref+" "+b.title)}</option>`).join("") +
+  `<option value="new">A new activity (describe below)</option>`;
+}
+function card(a){
+ const n = a.id;
+ return `<article class="act" id="act-${n}" data-id="${n}">
+  <div class="hd"><span class="ref">${esc(a.ref)}</span><span>${esc(a.time)}</span><span class="tag ${a.tag.startsWith("Scheduled")?"s":""}">${esc(a.tag)}</span></div>
+  <h3>${esc(a.title)}</h3>
+  ${a.meta?`<p class="meta">${esc(a.meta)}</p>`:""}
+  <p class="desc">${esc(a.d)}</p>
+  <fieldset class="rate"><legend>Rating</legend>
+   ${["1","2","3"].map(v=>`<label><input type="radio" name="${n}__r" value="${v}"><b><span>${v}</span></b>${esc(RLAB[v].slice(4))}</label>`).join("")}
+  </fieldset>
+  <label class="f"><span>Comments <small>(why include or remove, ideas)</small></span><textarea name="${n}__c" rows="2"></textarea></label>
+  <label class="f"><span>My involvement <small>(sign up to own, co-develop or assist)</small></span>
+   <select name="${n}__inv"><option value="">Not signing up</option>${INV.map(v=>`<option>${v}</option>`).join("")}</select></label>
+  <details class="more"><summary>Suggest an improvement, optional expansion or replacement<i class="dot"></i></summary>
+   <label class="f"><span>Suggested improvement</span><textarea name="${n}__imp" rows="2"></textarea></label>
+   <label class="f"><span>Optional expansion <small>(for faster participants during the course, or independent work afterwards)</small></span><textarea name="${n}__exp" rows="2"></textarea></label>
+   <label class="f"><span>Replace this activity with</span><select name="${n}__rep">${repSelect(a)}</select></label>
+   <label class="f" data-new="${n}" hidden><span>Describe the new activity</span><textarea name="${n}__repnew" rows="3"></textarea></label>
+  </details>
+ </article>`;
+}
+$("#groups").innerHTML = GROUPS.map(g => {
+ let last = "";
+ const body = ACTS.filter(a => a.g === g.key).map(a => {
+  const head = a.sub && a.sub !== last ? `<h3 class="sub">${esc(a.sub)}</h3>` : "";
+  last = a.sub || last; return head + card(a);
+ }).join("");
+ return `<section class="grp" id="g-${g.key}"><h2>${esc(g.title)}</h2><p class="note">${esc(g.note)}</p>${body}</section>`;
+}).join("");
+
+/* new activity proposals */
+let newCount = 0;
+function addNew(){
+ newCount++; const i = newCount;
+ const div = document.createElement("div"); div.className = "box"; div.dataset.n = i;
+ div.innerHTML = `<b>New activity idea ${i}</b>
+  <label class="f"><span>Working title</span><input type="text" name="new${i}__title"></label>
+  <div class="row2">
+   <label class="f"><span>Track</span><select name="new${i}__track"><option value="">Select…</option><option>Applied AI</option><option>AI for Builders</option><option>Either track</option><option>Joint session</option><option>Take-home / post-course</option></select></label>
+   <label class="f"><span>Approximate length</span><input type="text" name="new${i}__len" placeholder="e.g. 45 min"></label>
+  </div>
+  <label class="f"><span>What participants do, and what they leave with</span><textarea name="new${i}__desc" rows="3"></textarea></label>
+  <label class="f"><span>Would it replace an existing activity?</span><select name="new${i}__replaces"><option value="">No, it's an addition or expansion</option>${ACTS.map(a=>`<option value="${esc(a.ref+" "+a.title)}">${esc(a.ref+" "+a.title)}</option>`).join("")}</select></label>
+  <label class="f"><span>My involvement</span><select name="new${i}__inv"><option value="">Not signing up</option>${INV.map(v=>`<option>${v}</option>`).join("")}</select></label>`;
+ $("#newList").appendChild(div);
+}
+$("#addNew").addEventListener("click", () => { addNew(); save(); });
+
+/* state helpers */
+const val = name => { const els = form.elements[name]; if (!els) return "";
+ if (els instanceof RadioNodeList) return els.value || ""; return (els.value || "").trim(); };
+
+function refresh(){
+ let rated = 0;
+ for (const a of ACTS){
+  const r = val(a.id+"__r"); const el = document.getElementById("act-"+a.id);
+  el.dataset.r = r; if (r) rated++;
+  const rep = val(a.id+"__rep");
+  el.querySelector(`[data-new="${a.id}"]`).hidden = rep !== "new";
+  el.querySelector("details").classList.toggle("has", !!(val(a.id+"__imp")||val(a.id+"__exp")||rep));
+ }
+ $("#prog").innerHTML = `<b>${rated}</b> of ${ACTS.length} rated`;
+ $("#meterFill").style.width = (rated/ACTS.length*100)+"%";
+ const owns = ACTS.filter(a => val(a.id+"__inv")).length;
+ $("#sumLine").textContent = `${rated} of ${ACTS.length} activities rated · signed up for ${owns}.`;
+ return rated;
+}
+function save(){
+ try{
+  const data = {newCount, f:{}};
+  for (const el of form.elements){
+   if (!el.name || el.name === "_gotcha") continue;
+   if (el.type === "radio"){ if (el.checked) data.f[el.name] = el.value; }
+   else if (el.value) data.f[el.name] = el.value;
+  }
+  localStorage.setItem(STORE, JSON.stringify(data));
+ }catch(e){}
+}
+function restore(){
+ let data; try{ data = JSON.parse(localStorage.getItem(STORE) || "null"); }catch(e){}
+ if (!data) return;
+ for (let i = 0; i < (data.newCount||0); i++) addNew();
+ for (const [k,v] of Object.entries(data.f||{})){
+  const els = form.elements[k]; if (!els) continue;
+  if (els instanceof RadioNodeList){ for (const r of els) r.checked = r.value === v; }
+  else els.value = v;
+ }
+ for (const d of document.querySelectorAll("details.more")){
+  const id = d.closest(".act").dataset.id;
+  if (val(id+"__imp")||val(id+"__exp")||val(id+"__rep")) d.open = true;
+ }
+}
+
+/* click a selected rating again to clear it */
+form.addEventListener("pointerdown", e => {
+ const lbl = e.target.closest(".rate label"); if (lbl) lbl.dataset.was = lbl.querySelector("input").checked;
+});
+form.addEventListener("click", e => {
+ const inp = e.target.closest(".rate input"); if (!inp) return;
+ const lbl = inp.closest("label");
+ if (lbl.dataset.was === "true"){ inp.checked = false; refresh(); save(); }
+ delete lbl.dataset.was;
+});
+form.addEventListener("input", () => { refresh(); save(); });
+form.addEventListener("change", () => { refresh(); save(); });
+
+/* payload */
+function build(){
+ const name = val("name");
+ const p = {name, email: val("email"), role: val("role"), _subject: `AI Toolkit activity review: ${name}`,
+  "Preferred schedule format": val("format"), "Schedule format comments": val("format_comment")};
+ const rows = [], ratingLines = [], invLines = [];
+ for (const a of ACTS){
+  const row = {id:a.ref, title:a.title, rating:val(a.id+"__r"), comment:val(a.id+"__c"), involvement:val(a.id+"__inv"),
+   improvement:val(a.id+"__imp"), expansion:val(a.id+"__exp"), replace_with:val(a.id+"__rep"), new_replacement:val(a.id+"__repnew")};
+  if (row.replace_with !== "new") row.new_replacement = "";
+  if (row.replace_with === "new") row.replace_with = "New activity";
+  rows.push(row);
+  const touched = Object.entries(row).some(([k,v]) => k!=="id" && k!=="title" && v);
+  if (!touched) continue;
+  const L = `${a.ref} ${a.title}`;
+  if (row.rating){ p[`${L} | Rating`] = RLAB[row.rating]; ratingLines.push(`${row.rating}  ${L}`); }
+  if (row.comment) p[`${L} | Comments`] = row.comment;
+  if (row.involvement){ p[`${L} | Involvement`] = row.involvement; invLines.push(`${row.involvement}: ${L}`); }
+  if (row.improvement) p[`${L} | Improvement`] = row.improvement;
+  if (row.expansion) p[`${L} | Optional expansion`] = row.expansion;
+  if (row.replace_with) p[`${L} | Replace with`] = row.replace_with;
+  if (row.new_replacement) p[`${L} | New replacement idea`] = row.new_replacement;
+ }
+ const props = [];
+ for (let i = 1; i <= newCount; i++){
+  const n = {title:val(`new${i}__title`), track:val(`new${i}__track`), length:val(`new${i}__len`),
+   description:val(`new${i}__desc`), replaces:val(`new${i}__replaces`), involvement:val(`new${i}__inv`)};
+  if (!n.title && !n.description) continue;
+  props.push(n); const k = `New activity ${props.length}`;
+  p[`${k} | Title`] = n.title; p[`${k} | Track`] = n.track; p[`${k} | Length`] = n.length;
+  p[`${k} | Description`] = n.description; p[`${k} | Replaces`] = n.replaces || "Addition / expansion";
+  if (n.involvement){ p[`${k} | Involvement`] = n.involvement; invLines.push(`${n.involvement}: NEW ${n.title}`); }
+ }
+ p["Overall comments"] = val("overall");
+ p["Activities rated"] = `${ratingLines.length} of ${ACTS.length}`;
+ p["Rating summary"] = ratingLines.join("\n") || "None";
+ p["Ownership and volunteering"] = invLines.join("\n") || "None";
+ p["Structured data (JSON)"] = JSON.stringify({activities: rows, new_activities: props});
+ p._gotcha = form.elements._gotcha.value;
+ return {p, rated: ratingLines.length, inv: invLines.length};
+}
+
+const status = $("#status");
+function say(msg, kind){ status.className = "status show " + kind; status.textContent = msg; }
+let warned = false;
+form.addEventListener("submit", async e => {
+ e.preventDefault();
+ if (!val("name") || !form.elements.email.checkValidity() || !val("email")){
+  say("Please add your name and a valid email at the top before submitting.", "err");
+  document.getElementById(val("name") ? "email" : "name").focus(); return;
+ }
+ const {p, rated, inv} = build();
+ if (!rated && !warned){ warned = true; say("You haven't rated any activities yet. Press Submit again to send anyway.", "warn"); return; }
+ const btn = $("#submitBtn"); btn.disabled = true; btn.textContent = "Sending…"; status.className = "status";
+ try{
+  const res = await fetch(ENDPOINT, {method:"POST", headers:{"Content-Type":"application/json","Accept":"application/json"}, body: JSON.stringify(p)});
+  if (res.ok){
+   try{ localStorage.removeItem(STORE); }catch(err){}
+   form.style.display = "none"; $(".bar").style.display = "none";
+   $("#doneLine").textContent = `Thanks, ${p.name}. You rated ${rated} of ${ACTS.length} activities and signed up for ${inv} item${inv===1?"":"s"}. The course directors will compile all reviews.`;
+   $("#done").classList.add("show"); window.scrollTo(0,0);
+  } else {
+   let msg = "The form service returned an error (" + res.status + ").";
+   try{ const j = await res.json(); if (j.errors) msg = j.errors.map(x => x.message).join(" "); }catch(err){}
+   say(msg + " Your answers are still saved in this browser. Please try again.", "err");
+  }
+ }catch(err){
+  say("Couldn't reach the form service. Check your connection and try again; your answers are still saved in this browser.", "err");
+ }finally{ btn.disabled = false; btn.textContent = "Submit review"; }
+});
+
+let clearArmed = null;
+$("#clearBtn").addEventListener("click", e => {
+ const b = e.currentTarget;
+ if (!clearArmed){ b.textContent = "Click again to clear everything"; clearArmed = setTimeout(() => { b.textContent = "Clear form"; clearArmed = null; }, 4000); return; }
+ clearTimeout(clearArmed); clearArmed = null; b.textContent = "Clear form";
+ try{ localStorage.removeItem(STORE); }catch(err){}
+ form.reset(); $("#newList").innerHTML = ""; newCount = 0; addNew(); warned = false; status.className = "status"; refresh(); window.scrollTo(0,0);
+});
+$("#againBtn").addEventListener("click", () => {
+ form.reset(); $("#newList").innerHTML = ""; newCount = 0; addNew(); warned = false;
+ form.style.display = ""; $(".bar").style.display = ""; $("#done").classList.remove("show"); refresh(); window.scrollTo(0,0);
+});
+
+restore();
+if (!newCount) addNew();
+refresh();
+}
+</script>
+</body>
+</html>
