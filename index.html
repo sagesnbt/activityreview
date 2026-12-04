@@ -3,21 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Activity Review | Building Your AI Toolkit</title>
+<title>Activity Review · Building Your AI Toolkit</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Condensed:wght@500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE: calm, clinical, collegial — a working review sheet for course directors.
    IDEA: a preference card / sign-off sheet passed around the OR team.
-   PICTURE: the form itself; each activity is a card with a 1-2-3 rating strip.
-   COLOUR and TYPE: scrub ceil blue header band on white; teal/amber/rose for 3/2/1. IBM Plex.
+   PICTURE: the form itself; each activity is a card with a 1-2-3 rating strip; extras carry a violet "going deeper" strip.
+   COLOUR and TYPE: scrub ceil blue header band on white; teal/amber/rose for 3/2/1, violet for going deeper. IBM Plex.
    LAYOUT: one calm column, sticky progress bar with section links and submit. */
 :root{color-scheme:light dark;
  --bg:light-dark(#ffffff,#0e1820);--panel:light-dark(#f4f8fb,#15232e);--ink:light-dark(#13222d,#e4edf3);
  --mute:light-dark(#526370,#9db0bd);--line:light-dark(#d3dfe8,#2a3d4b);
  --ceil:light-dark(#2c5f86,#79acd3);--band:light-dark(#2c5f86,#16334a);--soft:light-dark(#e2edf5,#1a3245);
  --r1:light-dark(#b23446,#f2909b);--r2:light-dark(#9a6100,#efc062);--r3:light-dark(#17746a,#6fd4c3);
- --r1s:light-dark(#fbe9ec,#3a1c22);--r2s:light-dark(#fbf1dc,#3a2e14);--r3s:light-dark(#e0f3ef,#123630)}
+ --r1s:light-dark(#fbe9ec,#3a1c22);--r2s:light-dark(#fbf1dc,#3a2e14);--r3s:light-dark(#e0f3ef,#123630);
+ --gd:light-dark(#5a45b0,#b7a9f7);--gds:light-dark(#eeeafb,#262046);--gdl:light-dark(#cdc4ef,#3b3466)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
@@ -25,6 +26,7 @@ h1,h2,h3{line-height:1.12;text-wrap:balance;margin:0}
 input,select,textarea,button{font:inherit;font-size:16px;color:inherit}
 :focus-visible{outline:3px solid var(--ceil);outline-offset:2px}
 html{scroll-padding-top:84px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -36,20 +38,32 @@ html{scroll-padding-top:84px}
 .top .kick{font:600 15px/1.3 "IBM Plex Sans Condensed",sans-serif;opacity:.85;margin:0 0 10px}
 .top h1{font-size:clamp(30px,5vw,46px);font-weight:700}
 .top p{max-width:66ch;margin:14px 0 0;opacity:.94}
-.key{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;padding:0;list-style:none}
+.keys{display:grid;gap:14px;margin-top:22px}
+.keys h2{font:600 14px/1.3 "IBM Plex Sans Condensed",sans-serif;opacity:.85;margin:0 0 8px}
+.key{display:flex;flex-wrap:wrap;gap:10px;margin:0;padding:0;list-style:none}
 .key li{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:10px;padding:8px 14px 8px 8px;font-size:15px}
 .key b{display:grid;place-items:center;width:30px;height:30px;border-radius:7px;background:#fff;font-size:16px}
-.key li:nth-child(1) b{color:#b23446}.key li:nth-child(2) b{color:#9a6100}.key li:nth-child(3) b{color:#17746a}
+.key.core li:nth-child(1) b{color:#b23446}.key.core li:nth-child(2) b{color:#9a6100}.key.core li:nth-child(3) b{color:#17746a}
+.key.deep b{color:#5a45b0}
 </style>
 <header class="top"><div class="in">
  <p class="kick">Building Your AI Toolkit · April 7, 2027 · FIVE Labs, Las Vegas</p>
  <h1>Activity review and ownership sign-up</h1>
- <p>Rate each proposed activity, explain why it should stay or go, and suggest improvements, optional expansions for faster participants, or a replacement from the activity bank (or something new). Course directors can sign up to own and develop an activity. Faculty, and committee leadership if they wish, can volunteer to help.</p>
- <ul class="key" aria-label="Rating scale">
-  <li><b>1</b>May remove this activity</li>
-  <li><b>2</b>Include if time allows</li>
-  <li><b>3</b>Definitely include</li>
- </ul>
+ <p>Rate each core activity, explain your rating, and suggest a replacement or a modification where needed. Optional "going deeper" exercises get a separate priority scale instead of a rating. Let us know which platforms we need on the day. Course directors can sign up to own and develop an activity; faculty, and committee leadership if they wish, can volunteer to help.</p>
+ <div class="keys">
+  <div><h2>Core activities</h2>
+   <ul class="key core" aria-label="Rating scale for core activities">
+    <li><b>1</b>Remove / replace (suggest a replacement)</li>
+    <li><b>2</b>Include with modification (describe it)</li>
+    <li><b>3</b>Definitely include</li>
+   </ul></div>
+  <div><h2>Going deeper extras (optional exercises that build on skills from the day)</h2>
+   <ul class="key deep" aria-label="Priority scale for going deeper extras">
+    <li><b>–</b>Not needed</li>
+    <li><b>+</b>Keep as an optional extra</li>
+    <li><b>↑</b>Give more importance</li>
+   </ul></div>
+ </div>
 </div></header>
 
 <style>
@@ -58,18 +72,18 @@ html{scroll-padding-top:84px}
 .nav{display:flex;gap:6px;overflow-x:auto;flex:1;scrollbar-width:thin}
 .nav a{flex:none;color:var(--ceil);text-decoration:none;font:500 14px/1 "IBM Plex Sans Condensed",sans-serif;padding:9px 11px;border-radius:8px;white-space:nowrap}
 .nav a:hover{background:var(--soft)}
-.prog{flex:none;font-size:14px;color:var(--mute);white-space:nowrap;font-variant-numeric:tabular-nums}
+.prog{flex:none;font-size:14px;color:var(--mute);white-space:nowrap;font-variant-numeric:tabular-nums;text-align:right;line-height:1.3}
 .prog b{color:var(--ink)}
 .meter{height:3px;background:var(--line)}.meter i{display:block;height:100%;width:0;background:var(--r3);transition:width .3s}
-@media(max-width:600px){.prog{display:none}}
+@media(max-width:700px){.prog{display:none}}
 </style>
 <div class="bar"><div class="in">
  <nav class="nav" aria-label="Sections">
-  <a href="#you">You</a><a href="#g-ap">Applied schedule</a><a href="#g-bu">Builders schedule</a>
+  <a href="#you">You</a><a href="#platforms">Platforms</a><a href="#g-ap">Applied schedule</a><a href="#g-bu">Builders schedule</a>
   <a href="#g-abank">Applied bank</a><a href="#g-joint">Joint</a><a href="#g-bbank">Builders bank</a>
   <a href="#new">New ideas</a><a href="#send">Submit</a>
  </nav>
- <span class="prog" id="prog"><b>0</b> of 34 rated</span>
+ <span class="prog" id="prog"></span>
 </div><div class="meter"><i id="meterFill"></i></div></div>
 
 <style>
@@ -122,42 +136,73 @@ textarea{min-height:76px;resize:vertical;line-height:1.45}
  </div>
 </section>
 
+<style>
+.plat{background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--line);border-radius:14px;padding:14px clamp(14px,3vw,20px) 16px;margin-top:10px}
+.plat[data-need]:not([data-need=""]){border-left-color:var(--ceil)}
+.plat .pn{font-weight:600;font-size:17px}
+.plat .pn input{margin-top:6px}
+.pick{border:0;padding:0;margin:12px 0 0}
+.pick legend{font-weight:600;font-size:15px;margin-bottom:6px;padding:0}
+.pick input{position:absolute;opacity:0;pointer-events:none}
+.pick label:has(input:focus-visible){outline:3px solid var(--ceil);outline-offset:2px}
+.need{display:flex;flex-wrap:wrap;gap:6px}
+.need legend{width:100%;font-size:14px;color:var(--mute);font-weight:500}
+.need label{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:var(--bg);cursor:pointer;font-size:15px;white-space:nowrap}
+.need label:has(input:checked){background:var(--soft);border-color:var(--ceil);color:var(--ceil);font-weight:600}
+.pr{display:grid;grid-template-columns:minmax(0,210px) minmax(0,1fr);gap:0 14px}
+.pr .f{margin-top:10px}.pr .f>span{font-size:14px;font-weight:500;color:var(--mute)}
+@media(max-width:600px){.pr{grid-template-columns:1fr}}
+</style>
+<section class="grp" id="platforms">
+ <h2>Platforms and tools needed on the day</h2>
+ <p class="note">For each platform, say whether participants (or faculty) need it on the day, which track uses it, and any detail: plan or tier, number of seats or credits, who provides it, and whether it must be set up before the course. Skip any you have no view on.</p>
+ <div id="platList"></div>
+ <div id="customList"></div>
+ <button type="button" class="ghost" id="addPlat">+ Add another platform</button>
+</section>
+
 <div id="groups"></div>
 
 <style>
 .act{background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--line);border-radius:14px;padding:clamp(16px,3vw,22px);margin-top:14px;transition:border-color .2s}
 .act[data-r="1"]{border-left-color:var(--r1)}.act[data-r="2"]{border-left-color:var(--r2)}.act[data-r="3"]{border-left-color:var(--r3)}
+.act.extra{border-left-color:var(--gdl);border-left-style:dashed}
+.act.extra[data-g]:not([data-g=""]){border-left-color:var(--gd);border-left-style:solid}
 .act .hd{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font:600 14px/1.3 "IBM Plex Sans Condensed",sans-serif;color:var(--mute)}
 .act .ref{color:var(--ceil)}
 .tag{border:1px solid var(--line);border-radius:999px;padding:3px 9px;font-weight:500;white-space:nowrap}
 .tag.s{background:var(--soft);border-color:transparent;color:var(--ceil)}
+.tag.gd{background:var(--gds);border-color:transparent;color:var(--gd)}
 .act h3{font-size:clamp(19px,2.4vw,22px);font-weight:600;margin-top:8px}
 .act .meta{font-size:14px;color:var(--mute);margin:4px 0 0}
 .act .desc{margin:10px 0 0;max-width:72ch}
-.rate{border:0;padding:0;margin:16px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.rate legend{font-weight:600;font-size:15px;margin-bottom:6px;padding:0}
-.rate label{display:flex;align-items:center;gap:10px;min-height:52px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);cursor:pointer;font-size:14px;line-height:1.25}
-.rate input{position:absolute;opacity:0;pointer-events:none}
-.rate b{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:7px;font-size:16px;border:1.5px solid currentColor}
+.scale{margin-top:16px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.scale legend{grid-column:1/-1}
+.scale label{display:flex;align-items:center;gap:10px;min-height:52px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);cursor:pointer;font-size:14px;line-height:1.25}
+.scale b{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:7px;font-size:16px;border:1.5px solid currentColor}
 .rate label:nth-of-type(1) b{color:var(--r1)}.rate label:nth-of-type(2) b{color:var(--r2)}.rate label:nth-of-type(3) b{color:var(--r3)}
-.rate label:has(input:focus-visible){outline:3px solid var(--ceil);outline-offset:2px}
 .rate label:nth-of-type(1):has(input:checked){background:var(--r1s);border-color:var(--r1)}
 .rate label:nth-of-type(2):has(input:checked){background:var(--r2s);border-color:var(--r2)}
 .rate label:nth-of-type(3):has(input:checked){background:var(--r3s);border-color:var(--r3)}
-.rate label:has(input:checked) b{background:currentColor}.rate label:has(input:checked) b span{color:var(--bg)}
+.deep b{color:var(--gd)}
+.deep label:has(input:checked){background:var(--gds);border-color:var(--gd)}
+.scale label:has(input:checked) b{background:currentColor}.scale label:has(input:checked) b span{color:var(--bg)}
+.cond{margin-top:12px;padding:4px 14px 14px;border-radius:10px;border:1px solid}
+.cond[data-show="1"]{background:var(--r1s);border-color:color-mix(in srgb,var(--r1) 35%,transparent)}
+.cond[data-show="2"]{background:var(--r2s);border-color:color-mix(in srgb,var(--r2) 35%,transparent)}
+.cond .f{margin-top:10px}
 details.more{margin-top:14px;border-top:1px dashed var(--line);padding-top:10px}
 details.more summary{cursor:pointer;color:var(--ceil);font-weight:500;min-height:44px;display:flex;align-items:center;list-style:none}
 details.more summary::before{content:"+";display:inline-grid;place-items:center;width:22px;height:22px;margin-right:8px;border:1.5px solid currentColor;border-radius:6px;font-weight:600}
 details.more[open] summary::before{content:"–"}
 details.more summary .dot{margin-left:8px;width:8px;height:8px;border-radius:50%;background:var(--r2);display:none}
 details.more.has summary .dot{display:inline-block}
-.hint{font-size:13px;color:var(--mute);margin:6px 0 0}
-@media(max-width:600px){.rate{grid-template-columns:1fr}.rate label{min-height:46px}}
+@media(max-width:600px){.scale{grid-template-columns:1fr}.scale label{min-height:46px}}
 </style>
 
 <section class="grp" id="new">
  <h2>Propose a new activity</h2>
- <p class="note">An idea that isn't on the list yet: a replacement, an elective, or an optional expansion for participants who finish early or want to keep going after the course.</p>
+ <p class="note">An idea that isn't on the list yet: a replacement, an elective, or a going-deeper exercise for participants who finish early or want to keep going after the course.</p>
  <div id="newList"></div>
  <button type="button" class="ghost" id="addNew">+ Add a new activity idea</button>
 </section>
@@ -173,7 +218,8 @@ details.more.has summary .dot{display:inline-block}
  .btn[disabled]{opacity:.6;cursor:wait}
  .ghost{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ceil);font-weight:500;cursor:pointer;margin-top:14px}
  .status{margin-top:14px;padding:12px 14px;border-radius:10px;display:none}
- .status.show{display:block}.status.err{background:var(--r1s);color:var(--r1)}.status.warn{background:var(--r2s);color:var(--r2)}
+ .status.show{display:block}.status.err{background:var(--r1s);color:var(--r1)}.status.warn{background:var(--r2s);color:var(--ink)}
+ .status ul{margin:8px 0;padding-left:20px}.status a{color:var(--ceil)}
  .summary{color:var(--mute);font-size:15px}
  .done{display:none;text-align:left}.done.show{display:block}
  .done h2{font-size:clamp(26px,4vw,36px);margin-top:40px}
@@ -197,14 +243,28 @@ details.more.has summary .dot{display:inline-block}
 <script>
 {
 const ENDPOINT = "https://formspree.io/f/mgaywygk";
-const STORE = "aitoolkit-activity-review-v1";
+const STORE = "aitoolkit-activity-review-v3";
+
+/* Activities that get the "Going deeper" priority scale instead of the 1–3 rating */
+const EXTRA_IDS = ["AP1A","BU2A","05","14","15"];
+
+/* Starting list for "Platforms and tools needed on the day" */
+const PLATFORMS = [
+ "ChatGPT / OpenAI (subscription or tokens)",
+ "Claude / Anthropic (subscription or tokens)",
+ "Python / Jupyter notebook environment",
+ "GitHub account",
+ "VS Code"
+];
+const NEED = ["Must have","Nice to have","Not needed","Not sure"];
+const TRACKS = ["Applied AI","AI for Builders","Both"];
 
 const GROUPS = [
- {key:"ap", title:"Applied AI track · proposed schedule", note:"The hands-on blocks currently planned for the Applied AI track, including the optional add-on for early finishers."},
- {key:"bu", title:"AI for Builders track · proposed schedule", note:"The hands-on blocks currently planned for the Builders track, including the optional add-ons."},
+ {key:"ap", title:"Applied AI track · proposed schedule", note:"The hands-on blocks currently planned for the Applied AI track, plus the optional add-on for early finishers (a going-deeper extra)."},
+ {key:"bu", title:"AI for Builders track · proposed schedule", note:"The hands-on blocks currently planned for the Builders track, plus the optional add-ons (a going-deeper extra)."},
  {key:"abank", title:"Applied AI activity bank", note:"Alternates, electives and supporting activities. Rate them as candidates, and pick from here when suggesting a replacement."},
  {key:"joint", title:"Joint session options", note:"Candidates for the combined session where both tracks come together."},
- {key:"bbank", title:"AI for Builders activity bank", note:"Alternates, reserves, extensions and take-home exercises for the Builders track."}
+ {key:"bbank", title:"AI for Builders activity bank", note:"Alternates, reserves, extensions and take-home exercises for the Builders track. Going-deeper extras are marked."}
 ];
 
 const ACTS = [
@@ -281,47 +341,85 @@ const ACTS = [
   d:"Change the target, choose a suitable model, and score hits and false detections on new clips. Describe one failure caused by occlusion or reflection. Faculty prepare an answer key."}
 ];
 
-const RLAB = {"1":"1 – May remove","2":"2 – Include if time allows","3":"3 – Definitely include"};
+const RLAB = {"1":"1 – Remove / replace","2":"2 – Include with modification","3":"3 – Definitely include"};
+const GDLAB = [["–","Not needed"],["+","Keep as an optional extra"],["↑","Give more importance"]];
 const INV = ["Owner / lead developer","Co-developer","Volunteer to assist"];
+const isExtra = a => EXTRA_IDS.includes(a.id);
+const CORE = ACTS.filter(a => !isExtra(a)), EXTRAS = ACTS.filter(isExtra);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $ = s => document.querySelector(s);
 const form = $("#form");
+const invSelect = n => `<select name="${n}"><option value="">Not signing up</option>${INV.map(v=>`<option>${v}</option>`).join("")}</select>`;
 
 const bankOpts = ACTS.filter(a => a.ref.startsWith("#"));
 function repSelect(a){
- return `<option value="">No replacement</option>` +
+ return `<option value="">Choose a replacement…</option>` +
   bankOpts.filter(b => b.id !== a.id).map(b => `<option value="${esc(b.ref+" "+b.title)}">${esc(b.ref+" "+b.title)}</option>`).join("") +
   `<option value="new">A new activity (describe below)</option>`;
 }
-function card(a){
+function head(a, extra){
+ return `<div class="hd"><span class="ref">${esc(a.ref)}</span><span>${esc(a.time)}</span>${extra?`<span class="tag gd">Going deeper</span>`:""}<span class="tag ${a.tag.startsWith("Scheduled")?"s":""}">${esc(a.tag)}</span></div>
+  <h3>${esc(a.title)}</h3>${a.meta?`<p class="meta">${esc(a.meta)}</p>`:""}<p class="desc">${esc(a.d)}</p>`;
+}
+const common = n => `
+  <label class="f"><span>Comments <small>(explain your choice, ideas)</small></span><textarea name="${n}__c" rows="2"></textarea></label>
+  <label class="f"><span>My involvement <small>(sign up to own, co-develop or assist)</small></span>${invSelect(n+"__inv")}</label>
+  <details class="more"><summary>Suggest an optional expansion<i class="dot"></i></summary>
+   <label class="f"><span>Optional expansion <small>(for faster participants during the course, or independent work afterwards)</small></span><textarea name="${n}__exp" rows="2"></textarea></label>
+  </details>`;
+function coreCard(a){
  const n = a.id;
- return `<article class="act" id="act-${n}" data-id="${n}">
-  <div class="hd"><span class="ref">${esc(a.ref)}</span><span>${esc(a.time)}</span><span class="tag ${a.tag.startsWith("Scheduled")?"s":""}">${esc(a.tag)}</span></div>
-  <h3>${esc(a.title)}</h3>
-  ${a.meta?`<p class="meta">${esc(a.meta)}</p>`:""}
-  <p class="desc">${esc(a.d)}</p>
-  <fieldset class="rate"><legend>Rating</legend>
+ return `<article class="act" id="act-${n}" data-id="${n}">${head(a,false)}
+  <fieldset class="pick scale rate"><legend>Rating</legend>
    ${["1","2","3"].map(v=>`<label><input type="radio" name="${n}__r" value="${v}"><b><span>${v}</span></b>${esc(RLAB[v].slice(4))}</label>`).join("")}
   </fieldset>
-  <label class="f"><span>Comments <small>(why include or remove, ideas)</small></span><textarea name="${n}__c" rows="2"></textarea></label>
-  <label class="f"><span>My involvement <small>(sign up to own, co-develop or assist)</small></span>
-   <select name="${n}__inv"><option value="">Not signing up</option>${INV.map(v=>`<option>${v}</option>`).join("")}</select></label>
-  <details class="more"><summary>Suggest an improvement, optional expansion or replacement<i class="dot"></i></summary>
-   <label class="f"><span>Suggested improvement</span><textarea name="${n}__imp" rows="2"></textarea></label>
-   <label class="f"><span>Optional expansion <small>(for faster participants during the course, or independent work afterwards)</small></span><textarea name="${n}__exp" rows="2"></textarea></label>
-   <label class="f"><span>Replace this activity with</span><select name="${n}__rep">${repSelect(a)}</select></label>
+  <div class="cond" data-show="1" hidden>
+   <label class="f"><span>Suggested replacement</span><select name="${n}__rep">${repSelect(a)}</select></label>
    <label class="f" data-new="${n}" hidden><span>Describe the new activity</span><textarea name="${n}__repnew" rows="3"></textarea></label>
-  </details>
+  </div>
+  <div class="cond" data-show="2" hidden>
+   <label class="f"><span>Describe the modification</span><textarea name="${n}__mod" rows="3"></textarea></label>
+  </div>${common(n)}
+ </article>`;
+}
+function extraCard(a){
+ const n = a.id;
+ return `<article class="act extra" id="act-${n}" data-id="${n}">${head(a,true)}
+  <fieldset class="pick scale deep"><legend>Going deeper priority</legend>
+   ${GDLAB.map(([s,t])=>`<label><input type="radio" name="${n}__gd" value="${esc(t)}"><b><span>${s}</span></b>${esc(t)}</label>`).join("")}
+  </fieldset>
+  <label class="f"><span>Which skill from the course does this build on?</span><input type="text" name="${n}__skill"></label>${common(n)}
  </article>`;
 }
 $("#groups").innerHTML = GROUPS.map(g => {
  let last = "";
  const body = ACTS.filter(a => a.g === g.key).map(a => {
-  const head = a.sub && a.sub !== last ? `<h3 class="sub">${esc(a.sub)}</h3>` : "";
-  last = a.sub || last; return head + card(a);
+  const h = a.sub && a.sub !== last ? `<h3 class="sub">${esc(a.sub)}</h3>` : "";
+  last = a.sub || last; return h + (isExtra(a) ? extraCard(a) : coreCard(a));
  }).join("");
  return `<section class="grp" id="g-${g.key}"><h2>${esc(g.title)}</h2><p class="note">${esc(g.note)}</p>${body}</section>`;
 }).join("");
+
+/* platforms */
+function platRow(key, nameHTML, label){
+ return `<div class="plat" data-p="${key}">${nameHTML}
+  <fieldset class="pick need"><legend>Need<span class="sr"> for ${esc(label)}</span></legend>
+   ${NEED.map(v=>`<label><input type="radio" name="${key}__need" value="${v}">${v}</label>`).join("")}
+  </fieldset>
+  <div class="pr">
+   <label class="f"><span>Track</span><select name="${key}__track"><option value="">Select…</option>${TRACKS.map(t=>`<option>${t}</option>`).join("")}</select></label>
+   <label class="f"><span>Notes</span><input type="text" name="${key}__notes" placeholder="Plan or tier, seats or credits, who provides it, set up before?"></label>
+  </div></div>`;
+}
+$("#platList").innerHTML = PLATFORMS.map((p,i) => platRow("pl"+i, `<div class="pn">${esc(p)}</div>`, p)).join("");
+let customCount = 0;
+function addPlat(){
+ customCount++; const k = "cp"+customCount;
+ const div = document.createElement("div");
+ div.innerHTML = platRow(k, `<label class="pn">Other platform or tool<input type="text" name="${k}__name"></label>`, "other platform "+customCount);
+ $("#customList").appendChild(div.firstElementChild);
+}
+$("#addPlat").addEventListener("click", () => { addPlat(); save(); form.elements["cp"+customCount+"__name"].focus(); });
 
 /* new activity proposals */
 let newCount = 0;
@@ -331,12 +429,12 @@ function addNew(){
  div.innerHTML = `<b>New activity idea ${i}</b>
   <label class="f"><span>Working title</span><input type="text" name="new${i}__title"></label>
   <div class="row2">
-   <label class="f"><span>Track</span><select name="new${i}__track"><option value="">Select…</option><option>Applied AI</option><option>AI for Builders</option><option>Either track</option><option>Joint session</option><option>Take-home / post-course</option></select></label>
+   <label class="f"><span>Track</span><select name="new${i}__track"><option value="">Select…</option><option>Applied AI</option><option>AI for Builders</option><option>Either track</option><option>Joint session</option><option>Going deeper / post-course</option></select></label>
    <label class="f"><span>Approximate length</span><input type="text" name="new${i}__len" placeholder="e.g. 45 min"></label>
   </div>
   <label class="f"><span>What participants do, and what they leave with</span><textarea name="new${i}__desc" rows="3"></textarea></label>
   <label class="f"><span>Would it replace an existing activity?</span><select name="new${i}__replaces"><option value="">No, it's an addition or expansion</option>${ACTS.map(a=>`<option value="${esc(a.ref+" "+a.title)}">${esc(a.ref+" "+a.title)}</option>`).join("")}</select></label>
-  <label class="f"><span>My involvement</span><select name="new${i}__inv"><option value="">Not signing up</option>${INV.map(v=>`<option>${v}</option>`).join("")}</select></label>`;
+  <label class="f"><span>My involvement</span>${invSelect(`new${i}__inv`)}</label>`;
  $("#newList").appendChild(div);
 }
 $("#addNew").addEventListener("click", () => { addNew(); save(); });
@@ -346,23 +444,26 @@ const val = name => { const els = form.elements[name]; if (!els) return "";
  if (els instanceof RadioNodeList) return els.value || ""; return (els.value || "").trim(); };
 
 function refresh(){
- let rated = 0;
- for (const a of ACTS){
-  const r = val(a.id+"__r"); const el = document.getElementById("act-"+a.id);
+ let rated = 0, prio = 0;
+ for (const a of CORE){
+  const r = val(a.id+"__r"), el = document.getElementById("act-"+a.id);
   el.dataset.r = r; if (r) rated++;
-  const rep = val(a.id+"__rep");
-  el.querySelector(`[data-new="${a.id}"]`).hidden = rep !== "new";
-  el.querySelector("details").classList.toggle("has", !!(val(a.id+"__imp")||val(a.id+"__exp")||rep));
+  for (const c of el.querySelectorAll(".cond")) c.hidden = c.dataset.show !== r;
+  el.querySelector(`[data-new="${a.id}"]`).hidden = val(a.id+"__rep") !== "new";
  }
- $("#prog").innerHTML = `<b>${rated}</b> of ${ACTS.length} rated`;
- $("#meterFill").style.width = (rated/ACTS.length*100)+"%";
+ for (const a of EXTRAS){
+  const g = val(a.id+"__gd"); document.getElementById("act-"+a.id).dataset.g = g; if (g) prio++;
+ }
+ for (const a of ACTS) document.querySelector(`#act-${a.id} details`).classList.toggle("has", !!val(a.id+"__exp"));
+ for (const p of document.querySelectorAll(".plat")) p.dataset.need = val(p.dataset.p+"__need");
+ $("#prog").innerHTML = `<b>${rated}</b> of ${CORE.length} rated · <b>${prio}</b> of ${EXTRAS.length} extras prioritized`;
+ $("#meterFill").style.width = ((rated+prio)/ACTS.length*100)+"%";
  const owns = ACTS.filter(a => val(a.id+"__inv")).length;
- $("#sumLine").textContent = `${rated} of ${ACTS.length} activities rated · signed up for ${owns}.`;
- return rated;
+ $("#sumLine").textContent = `${rated} of ${CORE.length} core activities rated · ${prio} of ${EXTRAS.length} extras prioritized · signed up for ${owns}.`;
 }
 function save(){
  try{
-  const data = {newCount, f:{}};
+  const data = {newCount, customCount, f:{}};
   for (const el of form.elements){
    if (!el.name || el.name === "_gotcha") continue;
    if (el.type === "radio"){ if (el.checked) data.f[el.name] = el.value; }
@@ -375,53 +476,81 @@ function restore(){
  let data; try{ data = JSON.parse(localStorage.getItem(STORE) || "null"); }catch(e){}
  if (!data) return;
  for (let i = 0; i < (data.newCount||0); i++) addNew();
+ for (let i = 0; i < (data.customCount||0); i++) addPlat();
  for (const [k,v] of Object.entries(data.f||{})){
   const els = form.elements[k]; if (!els) continue;
   if (els instanceof RadioNodeList){ for (const r of els) r.checked = r.value === v; }
   else els.value = v;
  }
- for (const d of document.querySelectorAll("details.more")){
-  const id = d.closest(".act").dataset.id;
-  if (val(id+"__imp")||val(id+"__exp")||val(id+"__rep")) d.open = true;
- }
+ for (const a of ACTS) if (val(a.id+"__exp")) document.querySelector(`#act-${a.id} details`).open = true;
 }
 
-/* click a selected rating again to clear it */
+/* click a selected choice again to clear it (ratings, priorities, platform need) */
 form.addEventListener("pointerdown", e => {
- const lbl = e.target.closest(".rate label"); if (lbl) lbl.dataset.was = lbl.querySelector("input").checked;
+ const lbl = e.target.closest(".pick label"); if (lbl) lbl.dataset.was = lbl.querySelector("input").checked;
 });
 form.addEventListener("click", e => {
- const inp = e.target.closest(".rate input"); if (!inp) return;
+ const inp = e.target.closest(".pick input"); if (!inp) return;
  const lbl = inp.closest("label");
- if (lbl.dataset.was === "true"){ inp.checked = false; refresh(); save(); }
+ if (lbl.dataset.was === "true"){ inp.checked = false; changed(); }
  delete lbl.dataset.was;
 });
-form.addEventListener("input", () => { refresh(); save(); });
-form.addEventListener("change", () => { refresh(); save(); });
+let warned = false;
+function changed(){ warned = false; refresh(); save(); }
+form.addEventListener("input", changed);
+form.addEventListener("change", changed);
 
 /* payload */
 function build(){
  const name = val("name");
  const p = {name, email: val("email"), role: val("role"), _subject: `AI Toolkit activity review: ${name}`,
   "Preferred schedule format": val("format"), "Schedule format comments": val("format_comment")};
- const rows = [], ratingLines = [], invLines = [];
+
+ const plats = [], byNeed = {};
+ const platKeys = PLATFORMS.map((n,i) => ({key:"pl"+i, name:n, custom:false}));
+ for (let i = 1; i <= customCount; i++) platKeys.push({key:"cp"+i, name:val(`cp${i}__name`), custom:true});
+ for (const k of platKeys){
+  const row = {name:k.name, custom:k.custom, need:val(k.key+"__need"), track:val(k.key+"__track"), notes:val(k.key+"__notes")};
+  if (!row.need && !row.track && !row.notes && !(k.custom && row.name)) continue;
+  if (!row.name) row.name = "Unnamed platform";
+  plats.push(row);
+  if (row.need) p[`Platform | ${row.name} | Need`] = row.need;
+  if (row.track) p[`Platform | ${row.name} | Track`] = row.track;
+  if (row.notes) p[`Platform | ${row.name} | Notes`] = row.notes;
+  if (row.need) (byNeed[row.need] = byNeed[row.need] || []).push(row.name);
+ }
+ p["Platforms summary"] = NEED.filter(n => byNeed[n]).map(n => `${n}: ${byNeed[n].join("; ")}`).join("\n") || "None";
+
+ const rows = [], ratingLines = [], gdLines = [], invLines = [];
  for (const a of ACTS){
-  const row = {id:a.ref, title:a.title, rating:val(a.id+"__r"), comment:val(a.id+"__c"), involvement:val(a.id+"__inv"),
-   improvement:val(a.id+"__imp"), expansion:val(a.id+"__exp"), replace_with:val(a.id+"__rep"), new_replacement:val(a.id+"__repnew")};
-  if (row.replace_with !== "new") row.new_replacement = "";
-  if (row.replace_with === "new") row.replace_with = "New activity";
+  const L = `${a.ref} ${a.title}`, extra = isExtra(a);
+  const row = {type: extra ? "extra" : "core", id:a.ref, title:a.title, comment:val(a.id+"__c"), involvement:val(a.id+"__inv"), expansion:val(a.id+"__exp")};
+  if (extra){
+   row.priority = val(a.id+"__gd"); row.builds_on = val(a.id+"__skill");
+  } else {
+   row.rating = val(a.id+"__r"); row.replacement = ""; row.new_replacement = ""; row.modification = "";
+   if (row.rating === "1"){
+    const rep = val(a.id+"__rep");
+    row.replacement = rep === "new" ? "New activity" : rep;
+    if (rep === "new") row.new_replacement = val(a.id+"__repnew");
+   }
+   if (row.rating === "2") row.modification = val(a.id+"__mod");
+  }
   rows.push(row);
-  const touched = Object.entries(row).some(([k,v]) => k!=="id" && k!=="title" && v);
-  if (!touched) continue;
-  const L = `${a.ref} ${a.title}`;
-  if (row.rating){ p[`${L} | Rating`] = RLAB[row.rating]; ratingLines.push(`${row.rating}  ${L}`); }
+  if (extra){
+   if (row.priority){ p[`${L} | Going deeper priority`] = row.priority; gdLines.push(`${row.priority}: ${L}`); }
+   if (row.builds_on) p[`${L} | Builds on skill`] = row.builds_on;
+  } else {
+   if (row.rating){ p[`${L} | Rating`] = RLAB[row.rating]; ratingLines.push(`${RLAB[row.rating]}: ${L}`); }
+   if (row.replacement) p[`${L} | Replacement`] = row.replacement;
+   if (row.new_replacement) p[`${L} | New replacement idea`] = row.new_replacement;
+   if (row.modification) p[`${L} | Modification`] = row.modification;
+  }
   if (row.comment) p[`${L} | Comments`] = row.comment;
   if (row.involvement){ p[`${L} | Involvement`] = row.involvement; invLines.push(`${row.involvement}: ${L}`); }
-  if (row.improvement) p[`${L} | Improvement`] = row.improvement;
   if (row.expansion) p[`${L} | Optional expansion`] = row.expansion;
-  if (row.replace_with) p[`${L} | Replace with`] = row.replace_with;
-  if (row.new_replacement) p[`${L} | New replacement idea`] = row.new_replacement;
  }
+
  const props = [];
  for (let i = 1; i <= newCount; i++){
   const n = {title:val(`new${i}__title`), track:val(`new${i}__track`), length:val(`new${i}__len`),
@@ -433,32 +562,64 @@ function build(){
   if (n.involvement){ p[`${k} | Involvement`] = n.involvement; invLines.push(`${n.involvement}: NEW ${n.title}`); }
  }
  p["Overall comments"] = val("overall");
- p["Activities rated"] = `${ratingLines.length} of ${ACTS.length}`;
+ p["Activities rated"] = `${ratingLines.length} of ${CORE.length}`;
+ p["Extras prioritized"] = `${gdLines.length} of ${EXTRAS.length}`;
  p["Rating summary"] = ratingLines.join("\n") || "None";
+ p["Going deeper summary"] = gdLines.join("\n") || "None";
  p["Ownership and volunteering"] = invLines.join("\n") || "None";
- p["Structured data (JSON)"] = JSON.stringify({activities: rows, new_activities: props});
+ p["Structured data (JSON)"] = JSON.stringify({activities: rows, new_activities: props, platforms: plats});
  p._gotcha = form.elements._gotcha.value;
- return {p, rated: ratingLines.length, inv: invLines.length};
+ return {p, rated: ratingLines.length, prio: gdLines.length, inv: invLines.length};
+}
+
+/* activities rated 1 without a replacement, or 2 without a modification */
+function incomplete(){
+ const out = [];
+ for (const a of CORE){
+  const r = val(a.id+"__r"), rep = val(a.id+"__rep");
+  if (r === "1" && (!rep || (rep === "new" && !val(a.id+"__repnew")))) out.push([a, "rated 1, no replacement given"]);
+  if (r === "2" && !val(a.id+"__mod")) out.push([a, "rated 2, no modification described"]);
+ }
+ return out;
 }
 
 const status = $("#status");
 function say(msg, kind){ status.className = "status show " + kind; status.textContent = msg; }
-let warned = false;
+function warnList(items, rated){
+ status.className = "status show warn"; status.textContent = "";
+ const p1 = document.createElement("p"); p1.style.margin = "0";
+ p1.textContent = items.length ? "A few ratings are missing their details:" : "";
+ if (items.length) status.appendChild(p1);
+ if (items.length){
+  const ul = document.createElement("ul");
+  for (const [a, why] of items){
+   const li = document.createElement("li"), link = document.createElement("a");
+   link.href = "#act-"+a.id; link.textContent = `${a.ref} ${a.title}`;
+   link.addEventListener("click", ev => { ev.preventDefault(); const c = document.getElementById("act-"+a.id); c.scrollIntoView({behavior:"smooth",block:"start"}); const f = c.querySelector(".cond:not([hidden]) select, .cond:not([hidden]) textarea"); if (f) setTimeout(() => f.focus({preventScroll:true}), 400); });
+   li.append(link, ` (${why})`); ul.appendChild(li);
+  }
+  status.appendChild(ul);
+ }
+ const p2 = document.createElement("p"); p2.style.margin = "0";
+ p2.textContent = (!rated ? "You haven't rated any core activities yet. " : "") + "Fill these in, or press Submit again to send anyway.";
+ status.appendChild(p2);
+}
 form.addEventListener("submit", async e => {
  e.preventDefault();
  if (!val("name") || !form.elements.email.checkValidity() || !val("email")){
   say("Please add your name and a valid email at the top before submitting.", "err");
   document.getElementById(val("name") ? "email" : "name").focus(); return;
  }
- const {p, rated, inv} = build();
- if (!rated && !warned){ warned = true; say("You haven't rated any activities yet. Press Submit again to send anyway.", "warn"); return; }
+ const {p, rated, prio, inv} = build();
+ const issues = incomplete();
+ if ((issues.length || !rated) && !warned){ warned = true; warnList(issues, rated); return; }
  const btn = $("#submitBtn"); btn.disabled = true; btn.textContent = "Sending…"; status.className = "status";
  try{
   const res = await fetch(ENDPOINT, {method:"POST", headers:{"Content-Type":"application/json","Accept":"application/json"}, body: JSON.stringify(p)});
   if (res.ok){
    try{ localStorage.removeItem(STORE); }catch(err){}
    form.style.display = "none"; $(".bar").style.display = "none";
-   $("#doneLine").textContent = `Thanks, ${p.name}. You rated ${rated} of ${ACTS.length} activities and signed up for ${inv} item${inv===1?"":"s"}. The course directors will compile all reviews.`;
+   $("#doneLine").textContent = `Thanks, ${p.name}. You rated ${rated} of ${CORE.length} core activities, prioritized ${prio} of ${EXTRAS.length} extras, and signed up for ${inv} item${inv===1?"":"s"}. The course directors will compile all reviews.`;
    $("#done").classList.add("show"); window.scrollTo(0,0);
   } else {
    let msg = "The form service returned an error (" + res.status + ").";
@@ -470,17 +631,21 @@ form.addEventListener("submit", async e => {
  }finally{ btn.disabled = false; btn.textContent = "Submit review"; }
 });
 
+function resetAll(){
+ form.reset(); $("#newList").innerHTML = ""; $("#customList").innerHTML = ""; newCount = 0; customCount = 0;
+ for (const d of document.querySelectorAll("details.more")) d.open = false;
+ addNew(); warned = false; status.className = "status"; refresh(); window.scrollTo(0,0);
+}
 let clearArmed = null;
 $("#clearBtn").addEventListener("click", e => {
  const b = e.currentTarget;
  if (!clearArmed){ b.textContent = "Click again to clear everything"; clearArmed = setTimeout(() => { b.textContent = "Clear form"; clearArmed = null; }, 4000); return; }
  clearTimeout(clearArmed); clearArmed = null; b.textContent = "Clear form";
  try{ localStorage.removeItem(STORE); }catch(err){}
- form.reset(); $("#newList").innerHTML = ""; newCount = 0; addNew(); warned = false; status.className = "status"; refresh(); window.scrollTo(0,0);
+ resetAll();
 });
 $("#againBtn").addEventListener("click", () => {
- form.reset(); $("#newList").innerHTML = ""; newCount = 0; addNew(); warned = false;
- form.style.display = ""; $(".bar").style.display = ""; $("#done").classList.remove("show"); refresh(); window.scrollTo(0,0);
+ form.style.display = ""; $(".bar").style.display = ""; $("#done").classList.remove("show"); resetAll();
 });
 
 restore();
